@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acesso administrativo | CDG Produções</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f4f1e9;color:#171510;font-family:Arial,sans-serif;display:grid;place-items:center;padding:24px}
+main{width:min(100%,460px);background:#fff;border:1px solid #e3ded2;border-radius:16px;padding:32px;box-shadow:0 12px 36px #211b0e12}
+.brand{color:#a7833d;font-size:13px;font-weight:bold;letter-spacing:3px}
+h1{font-family:Georgia,serif;font-size:34px;margin:12px 0}
+p{color:#77736a;line-height:1.6}
+label{display:block;font-weight:bold;font-size:14px;margin:18px 0}
+input{display:block;width:100%;padding:14px;margin-top:8px;border:1px solid #d9d3c7;border-radius:8px;font-size:16px}
+button{width:100%;padding:15px;margin-top:10px;background:#c8a45d;color:#171510;border:0;border-radius:8px;font-weight:bold;font-size:15px;cursor:pointer}
+#status{min-height:24px;font-size:14px;color:#a13e35}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">CDG PRODUÇÕES</div>
+<h1>Painel administrativo</h1>
+<p>Entre com seu e-mail e senha para gerenciar galerias, fotografias e seleções dos clientes.</p>
+<form id="accessForm">
+<label>E-mail<input name="email" type="email" autocomplete="username" value="cdgproducoes2026@gmail.com" required></label>
+<label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
+<button type="submit">Entrar no painel</button>
+<p id="status" role="status"></p>
+</form>
+</main>
+<script>
+document.getElementById('accessForm').addEventListener('submit',async function(event){
+ event.preventDefault();
+ const status=document.getElementById('status');
+ const data=new FormData(event.currentTarget);
+ status.style.color='#77736a';status.textContent='Verificando acesso...';
+ try{
+  const response=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({email:data.get('email'),password:data.get('password')})});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||'Não foi possível entrar.');
+  location.href='/admin-painel.html';
+ }catch(error){status.style.color='#a13e35';status.textContent=error.message||'Falha de conexão. Tente novamente.';}
+});
+</script>
+</body>
+</html>
