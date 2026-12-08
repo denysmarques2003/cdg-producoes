@@ -1,12 +1,13 @@
 {
   "name": "cdg-producoes",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Site oficial da CDG Produções",
-  "scripts": {
-    "start": "node server.js"
-  },
-  "engines": {
-    "node": ">=20"
+  "description": "Site oficial da CDG Produções com galerias privadas",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.850.0",
+    "@aws-sdk/s3-request-presigner": "^3.850.0",
+    "pg": "^8.16.3"
   }
 }
