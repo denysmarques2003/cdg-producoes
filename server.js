@@ -56,7 +56,7 @@ function slugify(s) {
   return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
 }
 async function initDb() {
-  await pool.query(\`
+  await pool.query(`
     CREATE TABLE IF NOT EXISTS cdg_galleries (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid(), slug TEXT UNIQUE NOT NULL, title TEXT NOT NULL,
       description TEXT NOT NULL DEFAULT '', password_hash TEXT NOT NULL, active BOOLEAN NOT NULL DEFAULT TRUE,
@@ -77,7 +77,7 @@ async function initDb() {
     );
     CREATE INDEX IF NOT EXISTS cdg_photos_gallery_idx ON cdg_photos(gallery_id);
     CREATE INDEX IF NOT EXISTS cdg_selections_gallery_idx ON cdg_selections(gallery_id);
-  \`);
+  `);
   await pool.query("DELETE FROM cdg_sessions WHERE expires_at < NOW()");
   await s3.send(new PutBucketCorsCommand({Bucket:bucket,CORSConfiguration:{CORSRules:[{AllowedOrigins:[process.env.PUBLIC_URL || "https://cdg-site-production.up.railway.app"],AllowedMethods:["GET","PUT","HEAD"],AllowedHeaders:["*"],ExposeHeaders:["ETag"],MaxAgeSeconds:3600}]}}));
 }
@@ -132,10 +132,10 @@ async function api(req, res, url) {
   }
   if (req.method === "GET" && p === "/api/admin/galleries") {
     if (!await requireRole(req,res,"admin")) return;
-    const { rows } = await pool.query(\`SELECT g.id,g.slug,g.title,g.description,g.active,g.created_at,
+    const { rows } = await pool.query(`SELECT g.id,g.slug,g.title,g.description,g.active,g.created_at,
       (SELECT COUNT(*) FROM cdg_photos p WHERE p.gallery_id=g.id)::int AS photo_count,
       (SELECT COUNT(*) FROM cdg_selections s WHERE s.gallery_id=g.id)::int AS selection_count
-      FROM cdg_galleries g ORDER BY g.created_at DESC\`);
+      FROM cdg_galleries g ORDER BY g.created_at DESC`);
     return send(res,200,{galleries:rows});
   }
   if (req.method === "POST" && p === "/api/admin/galleries") {
