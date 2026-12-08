@@ -71,3 +71,13 @@
 }
 @media(max-width:420px){.masthead-name{font-size:58px}.masthead-subtitle{font-size:7px;letter-spacing:1px}.masthead-brand{min-height:126px}}
 @media(prefers-reduced-motion:reduce){.site-header:before,.site-header:after,.masthead-rule:after{animation:none}}
+
+
+/* Fachada com a logo oficial recortada para destacar apenas a marca */
+.masthead-brand{min-height:166px;padding:20px 16px 17px}
+.masthead-logo-frame{display:block;width:min(390px,78vw);height:clamp(82px,10vw,112px);overflow:hidden;position:relative;isolation:isolate}
+.masthead-logo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 50%;filter:drop-shadow(0 0 10px rgba(200,164,93,.22));transition:filter .35s,transform .35s}
+.masthead-logo-frame:hover .masthead-logo{filter:drop-shadow(0 0 17px rgba(229,204,145,.48));transform:scale(1.015)}
+@media(max-width:800px){.masthead-brand{min-height:143px;padding:18px 12px 14px}.masthead-logo-frame{width:min(330px,82vw);height:82px}}
+@media(max-width:420px){.masthead-brand{min-height:132px}.masthead-logo-frame{width:min(300px,86vw);height:75px}}
+@media(prefers-reduced-motion:reduce){.masthead-logo{transition:none}}
