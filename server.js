@@ -178,12 +178,12 @@ async function api(req, res, url) {
     await s3.send(new HeadObjectCommand({Bucket:bucket,Key:key}));
     const original = await s3.send(new GetObjectCommand({Bucket:bucket,Key:key}));
     const input = Buffer.from(await original.Body.transformToByteArray());
-    const image = sharp(input).rotate();
-    const metadata = await image.metadata();
-    const width = Math.min(metadata.width || 1600, 1600);
-    const height = Math.round((metadata.height || 1200) * (width / (metadata.width || 1600)));
+    const resizedBuffer = await sharp(input).rotate().resize({width:1600,withoutEnlargement:true}).jpeg({quality:84}).toBuffer();
+    const previewMeta = await sharp(resizedBuffer).metadata();
+    const width = previewMeta.width || 1600;
+    const height = previewMeta.height || 1200;
     const watermark = Buffer.from('<svg width="'+width+'" height="'+height+'" xmlns="http://www.w3.org/2000/svg"><g transform="translate('+width/2+' '+height/2+') rotate(-24)"><text text-anchor="middle" font-family="Arial,sans-serif" font-size="'+Math.max(24,Math.round(width/22))+'" font-weight="700" letter-spacing="5" fill="#ffffff" fill-opacity=".28" stroke="#111111" stroke-opacity=".12" stroke-width="1">CDG PRODUÇÕES</text></g></svg>');
-    const previewBuffer = await image.resize({width:1600,withoutEnlargement:true}).composite([{input:watermark,blend:"over"}]).jpeg({quality:82,mozjpeg:true}).toBuffer();
+    const previewBuffer = await sharp(resizedBuffer).composite([{input:watermark,blend:"over"}]).jpeg({quality:82,mozjpeg:true}).toBuffer();
     const previewKey = "previews/" + key.replace(/^galleries\//,"").replace(/\.[^.]+$/,"") + ".jpg";
     await s3.send(new PutObjectCommand({Bucket:bucket,Key:previewKey,Body:previewBuffer,ContentType:"image/jpeg"}));
     const saved = await pool.query("INSERT INTO cdg_photos(gallery_id,object_key,preview_key,filename,content_type,size_bytes) VALUES($1,$2,$3,$4,$5,$6) RETURNING id", [photoSave[1],key,previewKey,String(body.filename||"foto").slice(0,200),String(body.contentType||"image/jpeg"),Number(body.size||0)]);
