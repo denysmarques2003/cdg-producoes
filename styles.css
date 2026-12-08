@@ -6,3 +6,10 @@
 .contact-phone strong{font-size:13px;color:#fff;white-space:nowrap}
 .contact-phone i{font-style:normal;font-size:9px;color:#c8a45d;margin-top:4px}
 @media(max-width:650px){.contact-phones{grid-template-columns:1fr;max-width:360px}.contact-phone{padding:16px 18px}}
+
+/* Logo oficial da CDG */
+.brand-logo{display:block;width:190px;max-height:58px;object-fit:contain;object-position:left center}
+.footer .brand-logo{width:160px;max-height:48px}
+.about-logo-wrap{border:0;padding:0;letter-spacing:0;line-height:normal;display:flex;align-items:center;justify-content:center;min-height:220px}
+.about-logo{display:block;width:min(100%,420px);max-height:260px;object-fit:contain}
+@media(max-width:800px){.brand-logo{width:165px;max-height:50px}.about-logo-wrap{min-height:150px}}
