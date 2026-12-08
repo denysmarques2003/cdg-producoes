@@ -160,3 +160,8 @@
 @media(max-width:800px){.about-photo-frame{min-height:300px;max-height:420px}.about-photo{min-height:300px;max-height:420px}}
 @media(max-width:420px){.about-photo-frame{min-height:250px}.about-photo{min-height:250px}}
 @media(prefers-reduced-motion:reduce){.about-photo{transition:none}}
+
+
+/* Foto dos três amigos no rodapé, no lugar da logo */
+.footer-friends-photo{display:block;width:150px;height:88px;object-fit:cover;object-position:center;border:1px solid rgba(200,164,93,.55);padding:3px;background:#171510;box-shadow:0 4px 16px rgba(0,0,0,.22)}
+@media(max-width:800px){.footer-friends-photo{width:145px;height:86px}}
