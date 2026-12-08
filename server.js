@@ -4,6 +4,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const { Pool } = require("pg");
 const { S3Client, PutObjectCommand, GetObjectCommand, HeadObjectCommand, PutBucketCorsCommand } = require("@aws-sdk/client-s3");
+const sharp = require("sharp");
 const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
 
 const root = __dirname;
@@ -64,7 +65,7 @@ async function initDb() {
     );
     CREATE TABLE IF NOT EXISTS cdg_photos (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid(), gallery_id UUID NOT NULL REFERENCES cdg_galleries(id) ON DELETE CASCADE,
-      object_key TEXT NOT NULL UNIQUE, filename TEXT NOT NULL, content_type TEXT NOT NULL, size_bytes BIGINT NOT NULL,
+      object_key TEXT NOT NULL UNIQUE, preview_key TEXT, filename TEXT NOT NULL, content_type TEXT NOT NULL, size_bytes BIGINT NOT NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     CREATE TABLE IF NOT EXISTS cdg_selections (
@@ -78,6 +79,7 @@ async function initDb() {
     CREATE INDEX IF NOT EXISTS cdg_photos_gallery_idx ON cdg_photos(gallery_id);
     CREATE INDEX IF NOT EXISTS cdg_selections_gallery_idx ON cdg_selections(gallery_id);
   `);
+  await pool.query("ALTER TABLE cdg_photos ADD COLUMN IF NOT EXISTS preview_key TEXT");
   await pool.query("DELETE FROM cdg_sessions WHERE expires_at < NOW()");
   await s3.send(new PutBucketCorsCommand({Bucket:bucket,CORSConfiguration:{CORSRules:[{AllowedOrigins:[process.env.PUBLIC_URL || "https://cdg-site-production.up.railway.app"],AllowedMethods:["GET","PUT","HEAD"],AllowedHeaders:["*"],ExposeHeaders:["ETag"],MaxAgeSeconds:3600}]}}));
 }
@@ -174,13 +176,27 @@ async function api(req, res, url) {
     const { rows } = await pool.query("SELECT id,slug FROM cdg_galleries WHERE id=$1",[photoSave[1]]);
     if (!rows[0] || !key.startsWith("galleries/"+rows[0].slug+"/")) return fail(res,404,"Evento não encontrado.");
     await s3.send(new HeadObjectCommand({Bucket:bucket,Key:key}));
-    const saved = await pool.query("INSERT INTO cdg_photos(gallery_id,object_key,filename,content_type,size_bytes) VALUES($1,$2,$3,$4,$5) RETURNING id", [photoSave[1],key,String(body.filename||"foto").slice(0,200),String(body.contentType||"image/jpeg"),Number(body.size||0)]);
+    const original = await s3.send(new GetObjectCommand({Bucket:bucket,Key:key}));
+    const input = Buffer.from(await original.Body.transformToByteArray());
+    const image = sharp(input).rotate();
+    const metadata = await image.metadata();
+    const width = Math.min(metadata.width || 1600, 1600);
+    const height = Math.round((metadata.height || 1200) * (width / (metadata.width || 1600)));
+    const watermark = Buffer.from('<svg width="'+width+'" height="'+height+'" xmlns="http://www.w3.org/2000/svg"><g transform="translate('+width/2+' '+height/2+') rotate(-24)"><text text-anchor="middle" font-family="Arial,sans-serif" font-size="'+Math.max(24,Math.round(width/22))+'" font-weight="700" letter-spacing="5" fill="#ffffff" fill-opacity=".28" stroke="#111111" stroke-opacity=".12" stroke-width="1">CDG PRODUÇÕES</text></g></svg>');
+    const previewBuffer = await image.resize({width:1600,withoutEnlargement:true}).composite([{input:watermark,blend:"over"}]).jpeg({quality:82,mozjpeg:true}).toBuffer();
+    const previewKey = "previews/" + key.replace(/^galleries\//,"").replace(/\.[^.]+$/,"") + ".jpg";
+    await s3.send(new PutObjectCommand({Bucket:bucket,Key:previewKey,Body:previewBuffer,ContentType:"image/jpeg"}));
+    const saved = await pool.query("INSERT INTO cdg_photos(gallery_id,object_key,preview_key,filename,content_type,size_bytes) VALUES($1,$2,$3,$4,$5,$6) RETURNING id", [photoSave[1],key,previewKey,String(body.filename||"foto").slice(0,200),String(body.contentType||"image/jpeg"),Number(body.size||0)]);
     return send(res,201,{photoId:saved.rows[0].id});
   }
   const selections = p.match(/^\/api\/admin\/galleries\/([0-9a-f-]+)\/selections$/);
   if (req.method === "GET" && selections) {
     if (!await requireRole(req,res,"admin")) return;
-    const { rows } = await pool.query("SELECT id,customer_name,whatsapp,photo_ids,created_at FROM cdg_selections WHERE gallery_id=$1 ORDER BY created_at DESC",[selections[1]]);
+    const { rows } = await pool.query("SELECT s.id,s.customer_name,s.whatsapp,s.photo_ids,s.created_at,
+      COALESCE(json_agg(json_build_object('id',p.id,'filename',p.filename)) FILTER (WHERE p.id IS NOT NULL),'[]') AS photos
+      FROM cdg_selections s LEFT JOIN LATERAL unnest(s.photo_ids) chosen(photo_id) ON TRUE
+      LEFT JOIN cdg_photos p ON p.id=chosen.photo_id
+      WHERE s.gallery_id=$1 GROUP BY s.id ORDER BY s.created_at DESC",[selections[1]]);
     return send(res,200,{selections:rows});
   }
   if (req.method === "GET" && p.startsWith("/api/gallery/")) {
@@ -188,10 +204,10 @@ async function api(req, res, url) {
     const session = await requireRole(req,res,"client"); if (!session) return;
     const { rows } = await pool.query("SELECT id,title,description FROM cdg_galleries WHERE slug=$1 AND id=$2 AND active=TRUE",[slug,session.gallery_id]);
     if (!rows[0]) return fail(res,403,"Acesso não autorizado.");
-    const photos = await pool.query("SELECT id,filename,object_key FROM cdg_photos WHERE gallery_id=$1 ORDER BY created_at",[session.gallery_id]);
+    const photos = await pool.query("SELECT id,filename,COALESCE(preview_key,object_key) AS display_key FROM cdg_photos WHERE gallery_id=$1 ORDER BY created_at",[session.gallery_id]);
     const items = await Promise.all(photos.rows.map(async photo => ({
       id:photo.id, filename:photo.filename,
-      url:await getSignedUrl(s3,new GetObjectCommand({Bucket:bucket,Key:photo.object_key}),{expiresIn:1800})
+      url:await getSignedUrl(s3,new GetObjectCommand({Bucket:bucket,Key:photo.display_key}),{expiresIn:1800})
     })));
     return send(res,200,{gallery:rows[0],photos:items});
   }
