@@ -192,11 +192,11 @@ async function api(req, res, url) {
   const selections = p.match(/^\/api\/admin\/galleries\/([0-9a-f-]+)\/selections$/);
   if (req.method === "GET" && selections) {
     if (!await requireRole(req,res,"admin")) return;
-    const { rows } = await pool.query("SELECT s.id,s.customer_name,s.whatsapp,s.photo_ids,s.created_at,
+    const { rows } = await pool.query(`SELECT s.id,s.customer_name,s.whatsapp,s.photo_ids,s.created_at,
       COALESCE(json_agg(json_build_object('id',p.id,'filename',p.filename)) FILTER (WHERE p.id IS NOT NULL),'[]') AS photos
       FROM cdg_selections s LEFT JOIN LATERAL unnest(s.photo_ids) chosen(photo_id) ON TRUE
       LEFT JOIN cdg_photos p ON p.id=chosen.photo_id
-      WHERE s.gallery_id=$1 GROUP BY s.id ORDER BY s.created_at DESC",[selections[1]]);
+      WHERE s.gallery_id=$1 GROUP BY s.id ORDER BY s.created_at DESC`,[selections[1]]);
     return send(res,200,{selections:rows});
   }
   if (req.method === "GET" && p.startsWith("/api/gallery/")) {
