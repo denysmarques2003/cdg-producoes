@@ -14,44 +14,9 @@ label{display:block;font-weight:bold;font-size:14px;margin:18px 0}
 input{display:block;width:100%;padding:14px;margin-top:8px;border:1px solid #d9d3c7;border-radius:8px;font-size:16px}
 button{width:100%;padding:15px;margin-top:10px;background:#c8a45d;color:#171510;border:0;border-radius:8px;font-weight:bold;font-size:15px;cursor:pointer}
 #status{min-height:24px;font-size:14px;color:#a13e35}
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-.cdg-facade{height:226px;min-height:205px;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(166,124,49,.19),rgba(74,52,21,.10) 28%,transparent 59%),linear-gradient(112deg,#050505,#11100d 48%,#050505);border-bottom:1px solid rgba(200,164,93,.38)}
-.cdg-facade:before{content:"";position:absolute;inset:12px 18px;border:1px solid rgba(200,164,93,.12);pointer-events:none}
-.cdg-facade:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.025) 48%,transparent 72%);transform:translateX(-100%);animation:facadeSweep 8s ease-in-out infinite;pointer-events:none}
-.facade-grid{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(rgba(200,164,93,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(200,164,93,.16) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at center,#000,transparent 72%);z-index:-1}
-.facade-center{position:relative;z-index:5;text-align:center;display:flex;flex-direction:column;align-items:center;padding:12px 20px}
-.facade-overline{font:600 8px "DM Sans",sans-serif;letter-spacing:4px;color:rgba(229,204,145,.78);margin-bottom:7px}
-.facade-wordmark{font:700 clamp(82px,10.5vw,128px)/1 "Playfair Display",Georgia,serif;letter-spacing:.16em;padding-left:.16em;color:#e0c17e;background:linear-gradient(180deg,#fff0c4,#e1c27d 37%,#a9823f 75%,#f2dda6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px rgba(212,174,93,.3));animation:wordmarkGlow 5s ease-in-out infinite}
-.facade-subtitle{font:600 9px "DM Sans",sans-serif;letter-spacing:clamp(1.4px,.35vw,3px);color:#eee8da;margin:14px 0 0;white-space:nowrap}
-.facade-subtitle span{color:#d6b46d;padding:0 5px}
-.facade-beam{position:absolute;height:1px;width:65%;left:-70%;background:linear-gradient(90deg,transparent,rgba(200,164,93,.08),#b68d49,#fff0c4,#b68d49,transparent);box-shadow:0 0 9px rgba(218,184,111,.65)}
-.facade-beam-one{top:27%;animation:beamPass 7s linear infinite}.facade-beam-two{top:76%;width:48%;animation:beamPass 9s linear infinite reverse;animation-delay:-3s;opacity:.65}
-.facade-orbit{position:absolute;z-index:2;width:74px;height:74px;border:1px solid rgba(212,177,103,.38);border-radius:50%;display:grid;place-items:center;color:#e2c27c;font-size:23px;background:radial-gradient(circle,rgba(197,153,70,.15),rgba(0,0,0,.2) 68%);box-shadow:0 0 20px rgba(190,145,59,.08),inset 0 0 18px rgba(190,145,59,.08);animation:orbitFloat 5s ease-in-out infinite}
-.facade-orbit:before,.facade-orbit:after{content:"";position:absolute;border:1px solid rgba(212,177,103,.18);border-radius:50%;inset:-8px}.facade-orbit:after{inset:-15px;border-color:rgba(212,177,103,.09)}
-.orbit-one{left:calc(50% - 260px);top:47px;animation-delay:-1s}.orbit-two{right:calc(50% - 260px);top:100px;animation-delay:-2.5s}.orbit-three{left:calc(50% + 174px);top:34px;width:48px;height:48px;font-size:17px;animation-delay:-3.5s}
-.facade-label{position:absolute;z-index:3;font:600 8px "DM Sans",sans-serif;letter-spacing:2px;color:rgba(231,211,166,.72);display:flex;align-items:center;gap:7px}.facade-label i{font-style:normal;color:#e0bd72;font-size:14px}
-.label-photo{left:9%;top:38%}.label-story{right:8%;top:30%}.label-video{left:15%;bottom:19%}
-.facade-corner{position:absolute;bottom:22px;width:38px;height:38px;border-bottom:1px solid rgba(212,177,103,.42)}.facade-corner-left{left:34px;border-left:1px solid rgba(212,177,103,.42)}.facade-corner-right{right:34px;border-right:1px solid rgba(212,177,103,.42)}
-.admin-ribbon{min-height:52px;background:#0b0b0a;border-bottom:1px solid rgba(200,164,93,.26);display:flex;align-items:center;justify-content:center;color:#e8e4da;font:600 9px "DM Sans",sans-serif;letter-spacing:2px;text-transform:uppercase}
-@keyframes facadeSweep{0%,18%{transform:translateX(-100%)}68%,100%{transform:translateX(100%)}}
-@keyframes beamPass{0%{transform:translateX(0)}100%{transform:translateX(270%)}}
-@keyframes wordmarkGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(212,174,93,.20))}50%{filter:drop-shadow(0 0 18px rgba(238,207,137,.48))}}
-@keyframes orbitFloat{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-9px) rotate(7deg)}}
-@media(max-width:600px){.cdg-facade{height:190px;min-height:190px}.facade-wordmark{font-size:75px}.facade-overline{font-size:7px;letter-spacing:2.5px}.facade-subtitle{font-size:6px;letter-spacing:.75px}.facade-orbit{width:52px;height:52px;font-size:17px}.orbit-one{left:5%;top:35px}.orbit-two{right:5%;top:112px}.orbit-three{right:15%;left:auto;top:20px;width:38px;height:38px}.facade-label{display:none}.facade-corner{width:22px;height:22px;bottom:14px}.facade-corner-left{left:14px}.facade-corner-right{right:14px}}
-@media(prefers-reduced-motion:reduce){.cdg-facade:after,.facade-beam,.facade-wordmark,.facade-orbit{animation:none!important}}
-
-body{display:block;padding:0;font-family:'DM Sans',Arial,sans-serif}main{margin:44px auto 60px}
 </style>
 </head>
 <body>
-<header class="cdg-facade" aria-label="CDG Produções">
-<div class="facade-beam facade-beam-one"></div><div class="facade-beam facade-beam-two"></div><div class="facade-grid"></div>
-<div class="facade-orbit orbit-one">◎</div><div class="facade-orbit orbit-two">▶</div><div class="facade-orbit orbit-three">✦</div>
-<div class="facade-label label-photo"><i>◉</i> FOTOGRAFIA</div><div class="facade-label label-story"><i>✧</i> STORYMAKER</div><div class="facade-label label-video"><i>▷</i> VÍDEO</div>
-<div class="facade-center"><span class="facade-overline">CRIATIVIDADE • IMAGEM • EXPERIÊNCIA</span><div class="facade-wordmark">CDG</div><p class="facade-subtitle">PRODUÇÕES <span>•</span> SOCIAL MÍDIA <span>•</span> COBERTURA DE EVENTOS</p></div>
-<span class="facade-corner facade-corner-left"></span><span class="facade-corner facade-corner-right"></span>
-</header><div class="admin-ribbon">PAINEL ADMINISTRATIVO <span style="padding:0 10px;color:#c8a45d">•</span> GESTÃO DE MEMÓRIAS</div>
 <main>
 <div class="brand">CDG PRODUÇÕES</div>
 <h1>Painel administrativo</h1>
