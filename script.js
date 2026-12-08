@@ -37,19 +37,53 @@ const heroPhotos = [
   "1rUah5CDsFX3rO3-p4M1L1EPFht3fb3fR"
 ];
 
-if (heroImage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (heroImage && heroPhotos.length > 1) {
+  const photoUrl = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w1600`;
   let heroPhotoIndex = 0;
-  heroImage.style.transition = "opacity 700ms ease";
+
+  // A imagem passa a ser um elemento real para garantir a troca entre fotos.
+  heroImage.style.backgroundImage = "none";
+  const heroPhoto = document.createElement("img");
+  heroPhoto.alt = "";
+  heroPhoto.setAttribute("aria-hidden", "true");
+  Object.assign(heroPhoto.style, {
+    position: "absolute",
+    inset: "0",
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    objectPosition: "center 42%",
+    filter: "brightness(.72)",
+    opacity: "1",
+    transition: "opacity 850ms ease",
+    zIndex: "0"
+  });
+  heroPhoto.src = photoUrl(heroPhotos[0]);
+
+  const heroGradient = document.createElement("div");
+  Object.assign(heroGradient.style, {
+    position: "absolute",
+    inset: "0",
+    background: "linear-gradient(90deg,rgba(13,13,12,.78) 0%,rgba(13,13,12,.46) 47%,rgba(13,13,12,.08) 100%)",
+    pointerEvents: "none",
+    zIndex: "1"
+  });
+
+  heroImage.append(heroPhoto, heroGradient);
 
   window.setInterval(() => {
-    heroPhotoIndex = (heroPhotoIndex + 1) % heroPhotos.length;
-    heroImage.style.opacity = "0";
-
-    window.setTimeout(() => {
-      const photoUrl = `https://drive.google.com/thumbnail?id=${heroPhotos[heroPhotoIndex]}&sz=w1600`;
-      heroImage.style.backgroundImage = `linear-gradient(90deg,rgba(13,13,12,.86) 0%,rgba(13,13,12,.58) 47%,rgba(13,13,12,.08) 100%),url("${photoUrl}")`;
-      heroImage.style.opacity = "1";
-    }, 700);
+    const nextIndex = (heroPhotoIndex + 1) % heroPhotos.length;
+    const nextPhoto = new Image();
+    nextPhoto.onload = () => {
+      heroPhoto.style.opacity = "0";
+      window.setTimeout(() => {
+        heroPhoto.src = nextPhoto.src;
+        heroPhotoIndex = nextIndex;
+        window.requestAnimationFrame(() => {
+          heroPhoto.style.opacity = "1";
+        });
+      }, 850);
+    };
+    nextPhoto.src = photoUrl(heroPhotos[nextIndex]);
   }, 5000);
 }
-
