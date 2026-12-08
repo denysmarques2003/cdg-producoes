@@ -92,7 +92,7 @@
 .facade-grid{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(rgba(200,164,93,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(200,164,93,.16) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 72%);z-index:-1}
 .facade-center{position:relative;z-index:5;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 20px}
 .facade-overline{font-size:8px;letter-spacing:4px;color:rgba(229,204,145,.72);font-weight:600;margin-bottom:7px}
-.facade-wordmark{font-family:var(--serif);font-size:clamp(82px,10.5vw,128px);line-height:.78;font-weight:700;letter-spacing:.16em;padding-left:.16em;color:#e0c17e;background:linear-gradient(180deg,#fff0c4 0%,#e1c27d 37%,#a9823f 75%,#f2dda6 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(212,174,93,.25));animation:wordmarkGlow 5s ease-in-out infinite}
+.facade-wordmark{font-family:var(--serif);font-size:clamp(82px,10.5vw,128px);line-height:1;font-weight:700;letter-spacing:.16em;padding-left:.16em;color:#e0c17e;background:linear-gradient(180deg,#fff0c4 0%,#e1c27d 37%,#a9823f 75%,#f2dda6 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(212,174,93,.25));animation:wordmarkGlow 5s ease-in-out infinite}
 .facade-subtitle{font-size:9px;letter-spacing:clamp(1.4px,.35vw,3px);font-weight:600;color:#eee8da;margin:14px 0 0;white-space:nowrap}
 .facade-subtitle span{color:#d6b46d;padding:0 5px}
 .facade-beam{position:absolute;height:1px;width:65%;left:-70%;background:linear-gradient(90deg,transparent,rgba(200,164,93,.08),#b68d49,#fff0c4,#b68d49,transparent);box-shadow:0 0 9px rgba(218,184,111,.65);pointer-events:none}
@@ -168,4 +168,4 @@
 
 
 /* Ajuste fino: elevar um pouco o lettering CDG na fachada */
-.cdg-facade .facade-wordmark{position:relative;top:-18px}
+.cdg-facade .facade-wordmark{position:relative;top:-22px}
