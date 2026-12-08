@@ -81,3 +81,70 @@
 @media(max-width:800px){.masthead-brand{min-height:143px;padding:18px 12px 14px}.masthead-logo-frame{width:min(330px,82vw);height:82px}}
 @media(max-width:420px){.masthead-brand{min-height:132px}.masthead-logo-frame{width:min(300px,86vw);height:75px}}
 @media(prefers-reduced-motion:reduce){.masthead-logo{transition:none}}
+
+
+/* NOVA FACHADA INSTITUCIONAL — identidade audiovisual CDG */
+.site-header{height:auto;min-height:0;padding:0;display:block;background:#070707;color:#f7f1e4;overflow:visible;border:0;box-shadow:0 12px 34px rgba(0,0,0,.24);position:relative;z-index:30}
+.site-header:before,.site-header:after{display:none}
+.cdg-facade{height:226px;min-height:226px;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(166,124,49,.19) 0%,rgba(74,52,21,.10) 28%,transparent 59%),linear-gradient(112deg,#050505 0%,#11100d 48%,#050505 100%);border-bottom:1px solid rgba(200,164,93,.38)}
+.cdg-facade:before{content:"";position:absolute;inset:12px 18px;border:1px solid rgba(200,164,93,.12);pointer-events:none}
+.cdg-facade:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.025) 48%,transparent 72%);transform:translateX(-100%);animation:facadeSweep 8s ease-in-out infinite;pointer-events:none}
+.facade-grid{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(rgba(200,164,93,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(200,164,93,.16) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 72%);z-index:-1}
+.facade-center{position:relative;z-index:5;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 20px}
+.facade-overline{font-size:8px;letter-spacing:4px;color:rgba(229,204,145,.72);font-weight:600;margin-bottom:7px}
+.facade-wordmark{font-family:var(--serif);font-size:clamp(82px,10.5vw,128px);line-height:.78;font-weight:700;letter-spacing:.16em;padding-left:.16em;color:#e0c17e;background:linear-gradient(180deg,#fff0c4 0%,#e1c27d 37%,#a9823f 75%,#f2dda6 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(212,174,93,.25));animation:wordmarkGlow 5s ease-in-out infinite}
+.facade-subtitle{font-size:9px;letter-spacing:clamp(1.4px,.35vw,3px);font-weight:600;color:#eee8da;margin:14px 0 0;white-space:nowrap}
+.facade-subtitle span{color:#d6b46d;padding:0 5px}
+.facade-beam{position:absolute;height:1px;width:65%;left:-70%;background:linear-gradient(90deg,transparent,rgba(200,164,93,.08),#b68d49,#fff0c4,#b68d49,transparent);box-shadow:0 0 9px rgba(218,184,111,.65);pointer-events:none}
+.facade-beam-one{top:27%;animation:beamPass 7s linear infinite}
+.facade-beam-two{top:76%;width:48%;animation:beamPass 9s linear infinite reverse;animation-delay:-3s;opacity:.65}
+.facade-orbit{position:absolute;z-index:2;width:74px;height:74px;border:1px solid rgba(212,177,103,.38);border-radius:50%;display:grid;place-items:center;color:#e2c27c;font-size:23px;background:radial-gradient(circle,rgba(197,153,70,.15),rgba(0,0,0,.2) 68%);box-shadow:0 0 20px rgba(190,145,59,.08),inset 0 0 18px rgba(190,145,59,.08);animation:orbitFloat 5s ease-in-out infinite}
+.facade-orbit:before,.facade-orbit:after{content:"";position:absolute;border:1px solid rgba(212,177,103,.18);border-radius:50%;inset:-8px}
+.facade-orbit:after{inset:-15px;border-color:rgba(212,177,103,.09)}
+.orbit-one{left:calc(50% - 260px);top:47px;animation-delay:-1s}
+.orbit-two{right:calc(50% - 260px);top:100px;animation-delay:-2.5s}
+.orbit-three{left:calc(50% + 174px);top:34px;width:48px;height:48px;font-size:17px;animation-delay:-3.5s}
+.facade-label{position:absolute;z-index:3;font-size:8px;letter-spacing:2px;color:rgba(231,211,166,.65);display:flex;align-items:center;gap:7px}
+.facade-label i{font-style:normal;color:#e0bd72;font-size:14px}
+.label-photo{left:9%;top:38%}.label-story{right:8%;top:30%}.label-video{left:15%;bottom:19%}
+.facade-corner{position:absolute;bottom:22px;width:38px;height:38px;border-bottom:1px solid rgba(212,177,103,.42)}
+.facade-corner-left{left:34px;border-left:1px solid rgba(212,177,103,.42)}
+.facade-corner-right{right:34px;border-right:1px solid rgba(212,177,103,.42)}
+.masthead-navigation{width:100%;min-height:58px;padding:0 6%;display:flex;align-items:center;justify-content:center;background:#0b0b0a;border-top:1px solid rgba(200,164,93,.12);border-bottom:1px solid rgba(200,164,93,.26);position:relative}
+.site-header .main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(20px,3vw,42px);font-size:10px;letter-spacing:1.2px;color:#e8e4da}
+.site-header .main-nav a:not(.nav-cta){color:#e8e4da;padding:9px 0}
+.site-header .main-nav a:not(.nav-cta):after{background:#d7b46c}
+.site-header .main-nav a:not(.nav-cta):hover{color:#e5cc91}
+.site-header .nav-cta{color:#e5cc91;border:1px solid rgba(200,164,93,.65);padding:11px 15px;background:rgba(200,164,93,.06)}
+.site-header .nav-cta:hover{background:rgba(200,164,93,.18);box-shadow:0 0 18px rgba(200,164,93,.16)}
+.site-header .menu-toggle{display:none}
+@keyframes facadeSweep{0%,18%{transform:translateX(-100%)}68%,100%{transform:translateX(100%)}}
+@keyframes beamPass{0%{transform:translateX(0)}100%{transform:translateX(270%)}}
+@keyframes wordmarkGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(212,174,93,.20))}50%{filter:drop-shadow(0 0 18px rgba(238,207,137,.48))}}
+@keyframes orbitFloat{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-9px) rotate(7deg)}}
+@media(max-width:800px){
+ .cdg-facade{height:205px;min-height:205px}
+ .facade-wordmark{font-size:clamp(76px,16vw,104px)}
+ .facade-overline{font-size:7px;letter-spacing:2.5px}
+ .facade-subtitle{font-size:7px;letter-spacing:1.1px}
+ .facade-orbit{width:52px;height:52px;font-size:17px}
+ .orbit-one{left:7%;top:43px}.orbit-two{right:7%;top:112px}.orbit-three{left:auto;right:18%;top:28px;width:38px;height:38px}
+ .facade-label{font-size:6px;letter-spacing:1px}.label-photo{left:7%;top:72%}.label-story{right:7%;top:17%}.label-video{left:auto;right:10%;bottom:13%}
+ .facade-corner{width:22px;height:22px;bottom:14px}.facade-corner-left{left:14px}.facade-corner-right{right:14px}
+ .masthead-navigation{min-height:52px;justify-content:flex-end;padding:0 6%}
+ .site-header .menu-toggle{display:flex;flex-direction:column;gap:6px;border:0;background:transparent;padding:12px;cursor:pointer}
+ .site-header .menu-toggle span{width:25px;height:1px;background:#d9b873}
+ .site-header .main-nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:40;background:#10100e;padding:22px 7% 26px;flex-direction:column;align-items:stretch;gap:17px;border-top:1px solid rgba(200,164,93,.25);box-shadow:0 15px 25px rgba(0,0,0,.3)}
+ .site-header .main-nav.open{display:flex}
+ .site-header .nav-cta{text-align:center}
+}
+@media(max-width:420px){
+ .cdg-facade{height:190px;min-height:190px}
+ .facade-wordmark{font-size:75px}
+ .facade-subtitle{font-size:6px;letter-spacing:.75px}
+ .facade-label{display:none}
+ .orbit-one{left:5%;top:35px}.orbit-two{right:5%;top:112px}.orbit-three{right:15%;top:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cdg-facade:after,.facade-beam,.facade-wordmark,.facade-orbit{animation:none!important}
+}
