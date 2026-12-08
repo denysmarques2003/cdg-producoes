@@ -22,7 +22,7 @@ document.querySelectorAll(".photo img").forEach((img) => {
   });
 });
 
-// Alternância automática das fotos na imagem principal da abertura
+// Slideshow da foto principal: duas camadas permitem uma transição real.
 const heroImage = document.querySelector(".hero-image");
 const heroPhotos = [
   "1p60U6Rl2NyH1Su_bzsuvbf8VuJm0ce4U",
@@ -39,51 +39,65 @@ const heroPhotos = [
 
 if (heroImage && heroPhotos.length > 1) {
   const photoUrl = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w1600`;
-  let heroPhotoIndex = 0;
+  const makeLayer = (opacity) => {
+    const img = document.createElement("img");
+    img.alt = "";
+    img.setAttribute("aria-hidden", "true");
+    Object.assign(img.style, {
+      position: "absolute",
+      inset: "0",
+      width: "100%",
+      height: "100%",
+      objectFit: "cover",
+      objectPosition: "center 42%",
+      filter: "brightness(.72)",
+      opacity: String(opacity),
+      transition: "opacity 900ms ease",
+      zIndex: "0"
+    });
+    return img;
+  };
 
-  // A imagem passa a ser um elemento real para garantir a troca entre fotos.
   heroImage.style.backgroundImage = "none";
-  const heroPhoto = document.createElement("img");
-  heroPhoto.alt = "";
-  heroPhoto.setAttribute("aria-hidden", "true");
-  Object.assign(heroPhoto.style, {
-    position: "absolute",
-    inset: "0",
-    width: "100%",
-    height: "100%",
-    objectFit: "cover",
-    objectPosition: "center 42%",
-    filter: "brightness(.72)",
-    opacity: "1",
-    transition: "opacity 850ms ease",
-    zIndex: "0"
-  });
-  heroPhoto.src = photoUrl(heroPhotos[0]);
+  const layers = [makeLayer(1), makeLayer(0)];
+  let activeLayer = 0;
+  let photoIndex = 0;
+  layers[0].src = photoUrl(heroPhotos[0]);
 
-  const heroGradient = document.createElement("div");
-  Object.assign(heroGradient.style, {
+  const gradient = document.createElement("div");
+  Object.assign(gradient.style, {
     position: "absolute",
     inset: "0",
     background: "linear-gradient(90deg,rgba(13,13,12,.78) 0%,rgba(13,13,12,.46) 47%,rgba(13,13,12,.08) 100%)",
     pointerEvents: "none",
-    zIndex: "1"
+    zIndex: "2"
   });
+  heroImage.append(layers[0], layers[1], gradient);
 
-  heroImage.append(heroPhoto, heroGradient);
+  const showNextPhoto = (attempt = 0) => {
+    if (attempt >= heroPhotos.length - 1) return;
+    const nextIndex = (photoIndex + 1) % heroPhotos.length;
+    const nextLayer = 1 - activeLayer;
+    const candidate = new Image();
+
+    candidate.onload = () => {
+      layers[nextLayer].src = candidate.src;
+      layers[nextLayer].style.opacity = "1";
+      layers[activeLayer].style.opacity = "0";
+      activeLayer = nextLayer;
+      photoIndex = nextIndex;
+    };
+
+    candidate.onerror = () => {
+      // Se uma foto do Drive falhar, tenta a próxima em vez de travar o slideshow.
+      photoIndex = nextIndex;
+      showNextPhoto(attempt + 1);
+    };
+
+    candidate.src = photoUrl(heroPhotos[nextIndex]);
+  };
 
   window.setInterval(() => {
-    const nextIndex = (heroPhotoIndex + 1) % heroPhotos.length;
-    const nextPhoto = new Image();
-    nextPhoto.onload = () => {
-      heroPhoto.style.opacity = "0";
-      window.setTimeout(() => {
-        heroPhoto.src = nextPhoto.src;
-        heroPhotoIndex = nextIndex;
-        window.requestAnimationFrame(() => {
-          heroPhoto.style.opacity = "1";
-        });
-      }, 850);
-    };
-    nextPhoto.src = photoUrl(heroPhotos[nextIndex]);
+    showNextPhoto();
   }, 5000);
 }
