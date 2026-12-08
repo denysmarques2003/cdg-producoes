@@ -165,3 +165,7 @@
 /* Foto dos três amigos no rodapé, no lugar da logo */
 .footer-friends-photo{display:block;width:150px;height:88px;object-fit:cover;object-position:center;border:1px solid rgba(200,164,93,.55);padding:3px;background:#171510;box-shadow:0 4px 16px rgba(0,0,0,.22)}
 @media(max-width:800px){.footer-friends-photo{width:145px;height:86px}}
+
+
+/* Ajuste fino: elevar um pouco o lettering CDG na fachada */
+.cdg-facade .facade-wordmark{position:relative;top:-5px}
