@@ -33,3 +33,41 @@
 @keyframes cdgGoldSweep{0%{background-position:100% 0}100%{background-position:-100% 0}}
 @media(max-width:800px){.site-header{background:linear-gradient(110deg,#fbf9f3,#f1ede3)}.main-nav{background:#f4f1e9;box-shadow:0 12px 20px rgba(20,18,13,.09)}.main-nav a{color:#171612}}
 @media(prefers-reduced-motion:reduce){.site-header:after{animation:none}.site-header .brand-logo,.site-header .main-nav a,.site-header .nav-cta{transition:none}}
+
+/* Fachada institucional CDG: marca central, navegação e linhas animadas */
+.site-header{height:auto;min-height:0;padding:0;background:#090909;color:#f7f3e9;display:flex;flex-direction:column;justify-content:center;overflow:hidden;border:0;border-bottom:1px solid rgba(200,164,93,.45);box-shadow:0 12px 35px rgba(0,0,0,.24);position:relative}
+.site-header:before,.site-header:after{content:"";position:absolute;left:-35%;width:170%;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(200,164,93,.12),#c8a45d,#f0d89e,rgba(200,164,93,.15),transparent);background-size:55% 100%;animation:cdgFacadeLine 8s linear infinite}
+.site-header:before{top:17px;opacity:.75}
+.site-header:after{bottom:0;height:2px;animation-duration:6s}
+.masthead-brand{width:100%;min-height:154px;padding:25px 20px 19px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;isolation:isolate}
+.masthead-brand:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(183,139,61,.12),transparent 58%)}
+.masthead-name{font-family:var(--serif);font-size:clamp(62px,8vw,94px);font-weight:700;line-height:.88;letter-spacing:.19em;padding-left:.19em;color:#d5b36f;text-shadow:0 0 12px rgba(200,164,93,.24),0 2px 0 #6f542b;transition:text-shadow .35s,color .35s}
+.masthead-name:hover{color:#f1d99f;text-shadow:0 0 12px rgba(229,204,145,.55),0 0 32px rgba(200,164,93,.25)}
+.masthead-subtitle{margin:13px 0 0;font-size:clamp(8px,1vw,10px);font-weight:600;letter-spacing:clamp(1.5px,.38vw,3.5px);color:#f0eee8;text-align:center}
+.masthead-subtitle span{color:var(--gold);padding:0 5px}
+.masthead-rule{display:block;width:min(210px,42vw);height:1px;margin-top:17px;background:linear-gradient(90deg,transparent,#8c6b35,#e5cc91,#8c6b35,transparent);position:relative;overflow:hidden}
+.masthead-rule:after{content:"";position:absolute;inset:0;width:35%;background:linear-gradient(90deg,transparent,#fff4cf,transparent);animation:cdgRuleGlow 3.8s ease-in-out infinite}
+.masthead-navigation{width:100%;min-height:54px;padding:0 6.2%;display:flex;align-items:center;justify-content:center;border-top:1px solid rgba(200,164,93,.13);background:rgba(255,255,255,.018);position:relative}
+.site-header .main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,38px);font-size:10px;letter-spacing:1px;color:#e8e4da}
+.site-header .main-nav a:not(.nav-cta){color:#e8e4da;position:relative;padding:8px 0;transition:color .25s}
+.site-header .main-nav a:not(.nav-cta):after{content:"";position:absolute;left:50%;right:50%;bottom:1px;height:1px;background:#d7b46c;transition:left .28s,right .28s}
+.site-header .main-nav a:not(.nav-cta):hover{color:#e5cc91}
+.site-header .main-nav a:not(.nav-cta):hover:after{left:0;right:0}
+.site-header .nav-cta{color:#e5cc91;border:1px solid rgba(200,164,93,.65);padding:11px 15px;background:linear-gradient(110deg,rgba(200,164,93,.04),rgba(200,164,93,.13),rgba(200,164,93,.04));transition:background .3s,box-shadow .3s}
+.site-header .nav-cta:hover{background:rgba(200,164,93,.2);box-shadow:0 0 18px rgba(200,164,93,.18)}
+.site-header .menu-toggle{display:none}
+@keyframes cdgFacadeLine{0%{transform:translateX(-28%)}100%{transform:translateX(28%)}}
+@keyframes cdgRuleGlow{0%,100%{transform:translateX(-120%);opacity:0}35%,65%{opacity:1}100%{transform:translateX(340%)}}
+@media(max-width:800px){
+ .masthead-brand{min-height:137px;padding:24px 14px 16px}
+ .masthead-name{font-size:68px}
+ .masthead-subtitle{font-size:8px;letter-spacing:1.35px}
+ .masthead-navigation{min-height:52px;justify-content:flex-end;padding:0 6%}
+ .site-header .menu-toggle{display:flex;flex-direction:column;gap:6px;border:0;background:transparent;padding:12px;cursor:pointer}
+ .site-header .menu-toggle span{width:25px;height:1px;background:#d9b873}
+ .site-header .main-nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:20;background:#10100e;padding:22px 7% 26px;flex-direction:column;align-items:stretch;gap:17px;border-top:1px solid rgba(200,164,93,.25);box-shadow:0 15px 25px rgba(0,0,0,.3)}
+ .site-header .main-nav.open{display:flex}
+ .site-header .nav-cta{text-align:center}
+}
+@media(max-width:420px){.masthead-name{font-size:58px}.masthead-subtitle{font-size:7px;letter-spacing:1px}.masthead-brand{min-height:126px}}
+@media(prefers-reduced-motion:reduce){.site-header:before,.site-header:after,.masthead-rule:after{animation:none}}
