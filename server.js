@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const { Pool } = require("pg");
-const { S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand } = require("@aws-sdk/client-s3");
+const { S3Client, PutObjectCommand, GetObjectCommand, HeadObjectCommand, PutBucketCorsCommand } = require("@aws-sdk/client-s3");
 const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
 
 const root = __dirname;
@@ -79,6 +79,7 @@ async function initDb() {
     CREATE INDEX IF NOT EXISTS cdg_selections_gallery_idx ON cdg_selections(gallery_id);
   \`);
   await pool.query("DELETE FROM cdg_sessions WHERE expires_at < NOW()");
+  await s3.send(new PutBucketCorsCommand({Bucket:bucket,CORSConfiguration:{CORSRules:[{AllowedOrigins:[process.env.PUBLIC_URL || "https://cdg-site-production.up.railway.app"],AllowedMethods:["GET","PUT","HEAD"],AllowedHeaders:["*"],ExposeHeaders:["ETag"],MaxAgeSeconds:3600}]}}));
 }
 async function createSession(role, galleryId = null) {
   const token = crypto.randomBytes(32).toString("base64url");
@@ -172,7 +173,7 @@ async function api(req, res, url) {
     if (!key.startsWith("galleries/") || key.includes("..")) return fail(res,400,"Arquivo inválido.");
     const { rows } = await pool.query("SELECT id,slug FROM cdg_galleries WHERE id=$1",[photoSave[1]]);
     if (!rows[0] || !key.startsWith("galleries/"+rows[0].slug+"/")) return fail(res,404,"Evento não encontrado.");
-    await s3.send(new GetObjectCommand({Bucket:bucket,Key:key,Range:"bytes=0-0"}));
+    await s3.send(new HeadObjectCommand({Bucket:bucket,Key:key}));
     const saved = await pool.query("INSERT INTO cdg_photos(gallery_id,object_key,filename,content_type,size_bytes) VALUES($1,$2,$3,$4,$5) RETURNING id", [photoSave[1],key,String(body.filename||"foto").slice(0,200),String(body.contentType||"image/jpeg"),Number(body.size||0)]);
     return send(res,201,{photoId:saved.rows[0].id});
   }
@@ -187,10 +188,10 @@ async function api(req, res, url) {
     const session = await requireRole(req,res,"client"); if (!session) return;
     const { rows } = await pool.query("SELECT id,title,description FROM cdg_galleries WHERE slug=$1 AND id=$2 AND active=TRUE",[slug,session.gallery_id]);
     if (!rows[0]) return fail(res,403,"Acesso não autorizado.");
-    const photos = await pool.query("SELECT id,filename,content_type FROM cdg_photos WHERE gallery_id=$1 ORDER BY created_at",[session.gallery_id]);
+    const photos = await pool.query("SELECT id,filename,object_key FROM cdg_photos WHERE gallery_id=$1 ORDER BY created_at",[session.gallery_id]);
     const items = await Promise.all(photos.rows.map(async photo => ({
       id:photo.id, filename:photo.filename,
-      url:await getSignedUrl(s3,new GetObjectCommand({Bucket:bucket,Key:(await pool.query("SELECT object_key FROM cdg_photos WHERE id=$1",[photo.id])).rows[0].object_key}),{expiresIn:1800})
+      url:await getSignedUrl(s3,new GetObjectCommand({Bucket:bucket,Key:photo.object_key}),{expiresIn:1800})
     })));
     return send(res,200,{gallery:rows[0],photos:items});
   }
