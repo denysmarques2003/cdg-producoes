@@ -38,7 +38,7 @@ document.getElementById('accessForm').addEventListener('submit',async function(e
   const response=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({email:data.get('email'),password:data.get('password')})});
   const result=await response.json();
   if(!response.ok)throw new Error(result.error||'Não foi possível entrar.');
-  location.href='/admin-painel.html';
+  location.href='/admin';
  }catch(error){status.style.color='#a13e35';status.textContent=error.message||'Falha de conexão. Tente novamente.';}
 });
 </script>
