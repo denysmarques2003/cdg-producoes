@@ -476,3 +476,10 @@
 .service-icon{display:flex;align-items:center;justify-content:flex-start;width:48px;height:48px;margin:25px 0 18px;color:#ad8848}
 .service-icon svg{display:block;width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:800px){.service-icon{width:42px;height:42px;margin:17px 0 12px}.service-icon svg{width:37px;height:37px}}
+
+
+/* Ilustrações da fachada: fotografia, storymaker e vídeo */
+.facade-orbit{font-size:0}
+.facade-orbit svg{display:block;width:54%;height:54%;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(226,194,124,.28))}
+.orbit-three svg{width:58%;height:58%}
+@media(max-width:800px){.facade-orbit svg{width:56%;height:56%}}
