@@ -530,3 +530,18 @@
 @media(max-width:800px){
   .cdg-facade{background:linear-gradient(112deg,#fbf8f0 0%,#f2ead9 48%,#fffdf8 100%) !important}
 }
+
+
+/* Figuras da fachada em dourado claro, com contraste suave no fundo ivory */
+.cdg-facade .facade-orbit{
+  color:#d5bd88;
+  background:radial-gradient(circle,rgba(255,255,255,.98),rgba(232,219,193,.72) 72%);
+  border-color:rgba(185,151,91,.42);
+}
+.cdg-facade .facade-orbit svg{
+  stroke:#d5bd88 !important;
+  stroke-width:1.8;
+  filter:drop-shadow(0 1px 1px rgba(92,68,31,.34)) drop-shadow(0 0 4px rgba(190,158,99,.28));
+}
+.cdg-facade .facade-orbit:before{border-color:rgba(190,158,99,.24)}
+.cdg-facade .facade-orbit:after{border-color:rgba(190,158,99,.14)}
