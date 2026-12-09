@@ -483,3 +483,50 @@
 .facade-orbit svg{display:block;width:54%;height:54%;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(226,194,124,.28))}
 .orbit-three svg{width:58%;height:58%}
 @media(max-width:800px){.facade-orbit svg{width:56%;height:56%}}
+
+
+/* FACHADA CLARA — identidade ivory e dourado da CDG */
+.cdg-facade{
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(210,177,112,.18) 0%,rgba(248,242,228,.55) 42%,transparent 72%),
+    linear-gradient(112deg,#fbf8f0 0%,#f2ead9 48%,#fffdf8 100%) !important;
+  border-bottom:1px solid rgba(153,119,59,.34);
+}
+.cdg-facade:before{border-color:rgba(153,119,59,.25)}
+.cdg-facade:after{
+  background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.72) 48%,transparent 72%);
+}
+.facade-grid{
+  opacity:.22;
+  background-image:linear-gradient(rgba(157,125,68,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(157,125,68,.13) 1px,transparent 1px);
+}
+.facade-overline{color:#8c7042}
+.cdg-facade .facade-wordmark{
+  background:linear-gradient(180deg,#8e6a32 0%,#bd9855 42%,#765326 78%,#c4a66c 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 1px rgba(93,69,31,.12));
+}
+.cdg-facade .facade-subtitle{color:#665638}
+.cdg-facade .facade-subtitle span{color:#a47e3e}
+.cdg-facade .facade-beam{
+  background:linear-gradient(90deg,transparent,rgba(160,125,63,.08),#b38b48,#fff8e9,#b38b48,transparent);
+  box-shadow:0 0 9px rgba(173,137,75,.25);
+}
+.cdg-facade .facade-orbit{
+  color:#98743d;
+  border-color:rgba(151,115,55,.62);
+  background:radial-gradient(circle,rgba(255,255,255,.96),rgba(237,224,198,.78) 68%);
+  box-shadow:0 0 20px rgba(145,109,50,.10),inset 0 0 18px rgba(145,109,50,.08);
+}
+.cdg-facade .facade-orbit svg{
+  stroke:#98743d;
+  filter:drop-shadow(0 1px 2px rgba(111,83,38,.15));
+}
+.cdg-facade .facade-orbit:before{border-color:rgba(151,115,55,.27)}
+.cdg-facade .facade-orbit:after{border-color:rgba(151,115,55,.16)}
+.cdg-facade .facade-label{color:#80663d}
+.cdg-facade .facade-label i{color:#98743d}
+.cdg-facade .facade-corner{border-color:rgba(151,115,55,.48)}
+@media(max-width:800px){
+  .cdg-facade{background:linear-gradient(112deg,#fbf8f0 0%,#f2ead9 48%,#fffdf8 100%) !important}
+}
